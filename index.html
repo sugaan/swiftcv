@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiftCV — Free Resume Builder (No Signup, No Watermark, Free PDF)</title>
+<meta name="description" content="Build a clean, professional resume and download it as a PDF — completely free. No signup, no watermark, no paywall. Your data never leaves your browser.">
+<meta property="og:title" content="SwiftCV — Free Resume Builder">
+<meta property="og:description" content="Professional resume PDF in minutes. Free, no signup, no watermark, no paywall.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ksugaan.github.io/swiftcv/">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ksugaan.github.io/swiftcv/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"SwiftCV — Free Resume Builder","url":"https://ksugaan.github.io/swiftcv/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Build a professional resume and download a clean PDF, completely free — no signup, no watermark, no paywall. Data stays on your device.","featureList":"Live resume preview, unlimited experience and education entries, skills section, ATS-friendly single-column layout, watermark-free PDF download, autosave"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the PDF download really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — completely. No signup, no trial, no watermark, no paywall at the download step. Click Download PDF and save it via your browser's print dialog."}},
+{"@type":"Question","name":"Is the resume ATS-friendly?","acceptedAnswer":{"@type":"Answer","text":"Yes. The layout is a clean single column with standard section headings, real text (no images or tables for content), and a common font — the format applicant tracking systems parse most reliably."}},
+{"@type":"Question","name":"Is my personal data private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything is stored only in your browser's local storage and never uploaded. Your work history and contact details never leave your device."}},
+{"@type":"Question","name":"Can I come back and edit later?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your resume autosaves in your browser as you type — reopen the page on the same device and it's exactly where you left it."}}
+]}]}
+</script>
+<style>
+:root{
+  --ink:#1F2933; --ink-soft:#566470; --paper:#F6F7F6; --card:#FFFFFF;
+  --rule:#D9DEDE; --accent:#0F6E6B; --accent-ink:#FFFFFF; --alert:#B3452E;
+  --shadow:0 2px 12px rgba(31,41,51,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#E7EBEC; --ink-soft:#9DA9B0; --paper:#141819; --card:#1D2324;
+    --rule:#39423F; --accent:#3FADA8; --accent-ink:#0C1615; --alert:#E07A5F;
+    --shadow:0 2px 12px rgba(0,0,0,.4); }
+}
+:root[data-theme="light"]{ --ink:#1F2933; --ink-soft:#566470; --paper:#F6F7F6; --card:#FFFFFF;
+  --rule:#D9DEDE; --accent:#0F6E6B; --accent-ink:#FFFFFF; --alert:#B3452E;
+  --shadow:0 2px 12px rgba(31,41,51,.08); }
+:root[data-theme="dark"]{ --ink:#E7EBEC; --ink-soft:#9DA9B0; --paper:#141819; --card:#1D2324;
+  --rule:#39423F; --accent:#3FADA8; --accent-ink:#0C1615; --alert:#E07A5F;
+  --shadow:0 2px 12px rgba(0,0,0,.4); }
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+input,textarea{font:inherit;color:var(--ink);background:var(--card);
+  border:1px solid var(--rule);border-radius:4px;padding:7px 10px;width:100%}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+label{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:4px;font-weight:600}
+
+header.site{padding:14px 28px;border-bottom:1px solid var(--rule);background:var(--card);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.tagline{color:var(--ink-soft);font-size:13px}
+
+.app{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:28px;
+  max-width:1280px;margin:0 auto;padding:28px}
+@media (max-width:900px){.app{grid-template-columns:1fr}}
+
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:8px;
+  box-shadow:var(--shadow);padding:20px}
+.panel h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-soft);margin:18px 0 10px}
+.panel h2:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.field{margin-bottom:12px}
+.entry{border:1px solid var(--rule);border-radius:6px;padding:12px;margin-bottom:10px;position:relative}
+.entry .del{position:absolute;top:6px;right:6px;background:none;border:none;color:var(--alert);
+  font-size:17px;line-height:1;padding:4px}
+.add{background:none;border:1px dashed var(--rule);color:var(--accent);
+  border-radius:4px;padding:8px;width:100%;font-weight:600;margin-bottom:6px}
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border:none;
+  border-radius:6px;padding:12px 18px;font-weight:700;flex:1}
+.btn-ghost{background:none;border:1px solid var(--rule);color:var(--ink);
+  border-radius:6px;padding:12px 14px}
+
+/* ---- Resume document (always light — it's paper) ---- */
+.doc-wrap{min-width:0}
+.doc{background:#fff;color:#1F2933;border:1px solid var(--rule);border-radius:4px;
+  box-shadow:var(--shadow);padding:46px 50px;max-width:740px;margin:0 auto;
+  font:13.5px/1.5 Charter,Georgia,"Times New Roman",serif}
+.doc .name{font-size:27px;font-weight:700;letter-spacing:-.01em}
+.doc .role{font-size:15px;color:#0F6E6B;margin-top:2px}
+.doc .contact{color:#566470;font-size:12.5px;margin-top:6px}
+.doc .contact span:not(:last-child)::after{content:" · "}
+.doc section{margin-top:20px}
+.doc h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#0F6E6B;
+  border-bottom:1.5px solid #1F2933;padding-bottom:3px;margin-bottom:8px;font-family:inherit}
+.doc .job{margin-bottom:12px}
+.doc .job-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.doc .job-head strong{font-size:14px}
+.doc .job-head .when{color:#566470;font-size:12.5px;white-space:nowrap}
+.doc .job .where{color:#566470;font-size:12.5px;font-style:italic}
+.doc .job .desc{white-space:pre-line;margin-top:3px}
+.doc .summary{white-space:pre-line}
+.doc .skills{white-space:pre-line}
+
+.about{max-width:720px;margin:24px auto 60px;padding:0 28px;color:var(--ink-soft)}
+.about h1{color:var(--ink);font-size:20px;margin:26px 0 8px}
+.about h2{color:var(--ink);font-size:17px;margin:26px 0 8px}
+.about h3{color:var(--ink);font-size:15px;margin:18px 0 4px}
+.about p{max-width:65ch}
+footer{border-top:1px solid var(--rule);padding:18px 28px;color:var(--ink-soft);font-size:13px;text-align:center}
+
+@media print{
+  body *{visibility:hidden}
+  .doc,.doc *{visibility:visible}
+  .doc{position:absolute;inset:0;margin:0;max-width:none;border:none;box-shadow:none;border-radius:0}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">Swift<span>CV</span></div>
+  <div class="tagline">Free resume builder · no signup · no watermark · free PDF · data stays on your device</div>
+</header>
+
+<main class="app">
+  <section class="panel" aria-label="Resume editor">
+    <h2>Contact</h2>
+    <div class="row">
+      <div><label for="fullName">Full name</label><input id="fullName" value="Alex Morgan"></div>
+      <div><label for="role">Title</label><input id="role" value="Product Designer"></div>
+    </div>
+    <div class="row">
+      <div><label for="email">Email</label><input id="email" value="alex@email.com"></div>
+      <div><label for="phone">Phone</label><input id="phone" value="+1 555 010 2030"></div>
+    </div>
+    <div class="row">
+      <div><label for="location">Location</label><input id="location" value="City, Country"></div>
+      <div><label for="link">Website / LinkedIn</label><input id="link" value="linkedin.com/in/alex"></div>
+    </div>
+
+    <h2>Summary</h2>
+    <div class="field"><textarea id="summary" rows="3">Product designer with 6 years of experience shipping consumer and B2B products from research to launch.</textarea></div>
+
+    <h2>Experience</h2>
+    <div id="expList"></div>
+    <button class="add" id="addExp" type="button">+ Add experience</button>
+
+    <h2>Education</h2>
+    <div id="eduList"></div>
+    <button class="add" id="addEdu" type="button">+ Add education</button>
+
+    <h2>Skills</h2>
+    <div class="field"><textarea id="skills" rows="2">Figma · Prototyping · User research · Design systems · HTML/CSS</textarea></div>
+
+    <div class="actions">
+      <button class="btn-primary" id="downloadBtn" type="button">Download PDF</button>
+      <button class="btn-ghost" id="resetBtn" type="button">Reset</button>
+    </div>
+  </section>
+
+  <section class="doc-wrap" aria-label="Resume preview">
+    <div class="doc" id="doc">
+      <div class="name" id="dName"></div>
+      <div class="role" id="dRole"></div>
+      <div class="contact" id="dContact"></div>
+      <section id="dSummarySec"><h2>Summary</h2><div class="summary" id="dSummary"></div></section>
+      <section id="dExpSec"><h2>Experience</h2><div id="dExp"></div></section>
+      <section id="dEduSec"><h2>Education</h2><div id="dEdu"></div></section>
+      <section id="dSkillsSec"><h2>Skills</h2><div class="skills" id="dSkills"></div></section>
+    </div>
+  </section>
+</main>
+
+<section class="about">
+  <h1>Free resume builder — no signup, no watermark, free PDF</h1>
+  <p>SwiftCV builds a clean, professional resume in your browser and lets you download the PDF completely free — no account, no trial that expires at the download button, no watermark. Your work history stays on your device: nothing is ever uploaded.</p>
+  <h2>ATS-friendly by design</h2>
+  <p>The layout is a single column with standard headings and real text — the format applicant tracking systems parse most reliably. No graphics, tables, or multi-column tricks that scramble automated screening.</p>
+  <h2>Frequently asked questions</h2>
+  <h3>Is the PDF download really free?</h3>
+  <p>Yes — completely. No signup, no trial, no watermark, no paywall at the download step. Click <strong>Download PDF</strong> and save it via your browser's print dialog.</p>
+  <h3>Is the resume ATS-friendly?</h3>
+  <p>Yes. Clean single column, standard section headings, real text, and a common font — the format applicant tracking systems parse most reliably.</p>
+  <h3>Is my personal data private?</h3>
+  <p>Yes. Everything is stored only in your browser's local storage and never uploaded. Your work history and contact details never leave your device.</p>
+  <h3>Can I come back and edit later?</h3>
+  <p>Yes. Your resume autosaves in your browser as you type — reopen the page on the same device and it's exactly where you left it.</p>
+</section>
+
+<footer>© <span id="yr"></span> SwiftCV · Free forever · Your data never leaves your browser</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const state=JSON.parse(localStorage.getItem('cv')||'null')||{
+  exp:[{title:'Senior Product Designer',org:'Acme Inc.',when:'2022 – Present',desc:'• Led redesign of the core checkout flow, lifting conversion 14%\n• Built and maintained the design system used by 4 product teams'}],
+  edu:[{title:'B.A. Design',org:'State University',when:'2014 – 2018',desc:''}]
+};
+const fields=['fullName','role','email','phone','location','link','summary','skills'];
+
+function entryHTML(kind,i,it,placeholderTitle,placeholderOrg){
+  return `<div class="entry">
+    <button class="del" type="button" data-kind="${kind}" data-del="${i}" aria-label="Remove entry">×</button>
+    <div class="row">
+      <div><label>${kind==='exp'?'Job title':'Degree'}</label><input value="${(it.title||'').replace(/"/g,'&quot;')}" placeholder="${placeholderTitle}" data-kind="${kind}" data-i="${i}" data-k="title"></div>
+      <div><label>${kind==='exp'?'Company':'School'}</label><input value="${(it.org||'').replace(/"/g,'&quot;')}" placeholder="${placeholderOrg}" data-kind="${kind}" data-i="${i}" data-k="org"></div>
+    </div>
+    <div class="field"><label>Dates</label><input value="${(it.when||'').replace(/"/g,'&quot;')}" placeholder="2020 – 2023" data-kind="${kind}" data-i="${i}" data-k="when"></div>
+    ${kind==='exp'?`<div class="field"><label>Highlights</label><textarea rows="3" data-kind="exp" data-i="${i}" data-k="desc" placeholder="• Achievement with a number…">${it.desc||''}</textarea></div>`:''}
+  </div>`;
+}
+
+function renderLists(){
+  $('expList').innerHTML=state.exp.map((it,i)=>entryHTML('exp',i,it,'Job title','Company')).join('');
+  $('eduList').innerHTML=state.edu.map((it,i)=>entryHTML('edu',i,it,'B.Sc. Computer Science','University')).join('');
+}
+
+function update(){
+  fields.forEach(f=>state[f]=$(f).value);
+  localStorage.setItem('cv',JSON.stringify(state));
+  $('dName').textContent=state.fullName;
+  $('dRole').textContent=state.role;
+  $('dRole').hidden=!state.role;
+  $('dContact').innerHTML='';
+  [state.email,state.phone,state.location,state.link].filter(Boolean).forEach(v=>{
+    const s=document.createElement('span');s.textContent=v;$('dContact').appendChild(s);});
+  $('dSummary').textContent=state.summary;
+  $('dSummarySec').hidden=!state.summary.trim();
+  $('dSkills').textContent=state.skills;
+  $('dSkillsSec').hidden=!state.skills.trim();
+  const fill=(list,el)=>{
+    el.innerHTML='';
+    list.forEach(it=>{
+      if(!(it.title||it.org||it.desc))return;
+      const d=document.createElement('div');d.className='job';
+      d.innerHTML=`<div class="job-head"><strong></strong><span class="when"></span></div>
+        <div class="where"></div><div class="desc"></div>`;
+      d.querySelector('strong').textContent=it.title;
+      d.querySelector('.when').textContent=it.when||'';
+      d.querySelector('.where').textContent=it.org||'';
+      d.querySelector('.desc').textContent=it.desc||'';
+      d.querySelector('.desc').hidden=!it.desc;
+      el.appendChild(d);
+    });
+  };
+  fill(state.exp,$('dExp'));
+  fill(state.edu,$('dEdu'));
+  $('dExpSec').hidden=!state.exp.some(e=>e.title||e.org);
+  $('dEduSec').hidden=!state.edu.some(e=>e.title||e.org);
+}
+
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.kind){state[t.dataset.kind][+t.dataset.i][t.dataset.k]=t.value;}
+  update();
+});
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.del!==undefined&&t.dataset.kind){
+    state[t.dataset.kind].splice(+t.dataset.del,1);
+    renderLists();update();
+  }
+});
+$('addExp').onclick=()=>{state.exp.push({title:'',org:'',when:'',desc:''});renderLists();update();};
+$('addEdu').onclick=()=>{state.edu.push({title:'',org:'',when:'',desc:''});renderLists();update();};
+$('downloadBtn').onclick=()=>window.print();
+$('resetBtn').onclick=()=>{if(confirm('Clear the whole resume?')){localStorage.removeItem('cv');location.reload();}};
+
+fields.forEach(f=>{if(state[f]!==undefined)$(f).value=state[f];});
+$('yr').textContent=new Date().getFullYear();
+renderLists();update();
+</script>
+</body>
+</html>
