@@ -12,7 +12,7 @@ gh repo create swiftcv --public --source=. --push
 gh api repos/{owner}/swiftcv/pages -X POST -f 'source[branch]=main' -f 'source[path]=/'
 ```
 
-Base URL in meta tags assumes `ksugaan.github.io/swiftcv` — sed-replace if different.
+Base URL in meta tags assumes `sugaan.github.io/swiftcv` — sed-replace if different.
 
 ## How it makes money
 
